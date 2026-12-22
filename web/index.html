@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Replay real XGBoost models in your browser. Explore decision boundaries, compare losses and follow a prediction through a tree.">
+<title>BoostLab · XGBoost Playground</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233951e3'/%3E%3Cpath d='M7 24V16H11V24ZM14 24V11H18V24ZM21 24V6H25V24Z' fill='white'/%3E%3C/svg%3E">
+<style><!-- style.css --></style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#4056e9"/><path stroke="white" stroke-width="4.1" d="M10 25v-8m7 8V12m7 13V7"/></svg>BoostLab</div>
+  <span class="divider"></span><span class="subtitle">XGBoost Playground</span>
+  <nav class="row">
+    <button id="guide" class="plain"><i data-icon="book"></i> Guide</button>
+    <button id="export"><i data-icon="download"></i> Export<span class="wide"> run</span></button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="loading" role="status">Loading the model gallery…</p>
+  <div id="lab" hidden>
+    <aside class="card settings">
+      <div class="row heading"><h2><i data-icon="tune"></i> Experiment</h2><button class="plain" id="reset"><i data-icon="reset"></i> Reset</button></div>
+      <h3>Dataset</h3>
+      <div class="shapes" id="shape" role="group" aria-label="Dataset"></div>
+      <div class="row counts"><span>300 training</span><span>100 validation</span></div>
+      <h3>Data noise</h3>
+      <div class="group" id="noise" role="group" aria-label="Data noise"></div>
+      <hr>
+      <h3>Max depth</h3>
+      <div class="group" id="depth" role="group" aria-label="Max depth"></div>
+      <h3>Learning rate</h3>
+      <div class="group" id="rate" role="group" aria-label="Learning rate"></div>
+      <hr>
+      <label class="row check"><input type="checkbox" id="validOnly">Validation points only</label>
+      <label class="row check"><input type="checkbox" id="errors">Highlight mistakes</label>
+    </aside>
+    <section class="card center">
+      <div class="row heading"><h2>Decision surface</h2>
+        <div id="view" class="group" role="group" aria-label="Map view"></div>
+      </div>
+      <div class="map"><canvas id="plot" tabindex="0" role="img" aria-label="Decision surface. Click or use arrow keys to move the prediction probe."></canvas></div>
+      <div class="row legend"><span><b></b>Class 0</span><span><b class="orange"></b>Class 1</span>
+        <span class="hint"><i data-icon="target"></i> Click to inspect</span></div>
+      <div class="player">
+        <div class="row"><h3>Boosting round <output id="number"></output></h3>
+          <select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </div>
+        <div class="row timeline">
+          <button id="prev" class="plain" aria-label="Previous tree"><i data-icon="prev"></i></button>
+          <button id="play" class="primary" aria-label="Play"></button>
+          <button id="next" class="plain" aria-label="Next tree"><i data-icon="next"></i></button>
+          <input id="round" aria-label="Boosting round" type="range" min="1" max="60" value="12">
+        </div>
+      </div>
+    </section>
+    <aside class="right">
+      <section class="card perf">
+        <h2><i data-icon="chart"></i> Performance</h2>
+        <div class="stats"><div>Validation accuracy<strong id="acc"></strong></div><div>Validation loss<strong id="loss"></strong></div></div>
+        <div class="row losskey"><h3>Log loss</h3><span>Train</span><span>Validation</span></div>
+        <canvas id="chart" role="img" aria-label="Training and validation log loss. Click to select a round."></canvas>
+        <div class="summary" id="summary"></div>
+        <button class="best" id="best"></button>
+      </section>
+      <section class="card inspector">
+        <div class="row heading"><h2><i data-icon="target"></i> Point inspector</h2><span id="coords"></span></div>
+        <div class="row probs"><span id="class0"></span><span id="class1"></span></div>
+        <div class="meter"><div id="bar"></div></div>
+        <div class="row contribution"><span id="tree"></span><strong id="delta"></strong></div>
+        <button id="trace">Trace this prediction <i data-icon="arrow"></i></button>
+      </section>
+    </aside>
+  </div>
+  <footer class="row"><span><strong>XGBoost 3.1.3</strong> · Pretrained models · Runs offline</span><a href="https://github.com/amiralimalekjafarianmalek-a11y/boostlab" target="_blank" rel="noopener"><i data-icon="star"></i> Star on GitHub</a></footer>
+</main>
+<dialog id="dialog" aria-labelledby="title">
+  <div class="row heading"><h2 id="title"></h2><button id="close" class="plain" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<script type="application/octet-stream" id="models"><!-- models --></script>
+<script><!-- model.js --></script>
+<script><!-- app.js --></script>
+</body>
+</html>
